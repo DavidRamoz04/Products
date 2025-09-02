@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <div class="nav-content">
+    <div class="nav-brand" routerLink="/">
+      <span class="brand-icon">🛍️</span>
+      <span class="brand-text">
+        {{ (currentUser$ | async) ? 'Panel de administración' : 'Catálogo' }}
+      </span>
+    </div>
+
+    <div class="nav-actions">
+      <ng-container *ngIf="currentUser$ | async as user; else guestActions">
+        <span class="user-welcome">Hola, Admin</span>
+        <a routerLink="/admin" class="nav-link admin-link">
+          ⚙️ Panel Admin
+        </a>
+        <button class="logout-btn" (click)="logout()">
+          Cerrar Sesión
+        </button>
+      </ng-container>
+
+      <ng-template #guestActions>
+        <a routerLink="/login" class="nav-link login-link">
+          🔐 Login
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

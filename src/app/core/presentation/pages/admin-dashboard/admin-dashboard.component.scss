@@ -1,0 +1,128 @@
+.admin-dashboard {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.dashboard-header {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+
+    h1 {
+      margin: 0;
+      color: #333;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      span {
+        color: #666;
+        font-weight: 500;
+      }
+
+      .logout-btn {
+        padding: 8px 16px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: #c0392b;
+        }
+      }
+    }
+  }
+}
+
+.dashboard-nav {
+  background: white;
+  border-bottom: 1px solid #e1e5e9;
+
+  .nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 0;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+
+      .nav-icon {
+        font-size: 1.2rem;
+      }
+
+      &:hover {
+        color: #333;
+        background: #f8f9fa;
+      }
+
+      &.active {
+        color: #667eea;
+        border-bottom-color: #667eea;
+        background: #f8f9ff;
+      }
+    }
+  }
+}
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header .header-content {
+    flex-direction: column;
+    height: auto;
+    padding: 15px 20px;
+    gap: 15px;
+
+    h1 {
+      font-size: 1.3rem;
+    }
+  }
+
+  .dashboard-nav .nav-content {
+    flex-direction: column;
+    gap: 0;
+
+    .nav-item {
+      border-bottom: 1px solid #e1e5e9;
+      border-right: none;
+    }
+  }
+
+  .dashboard-content {
+    padding: 20px 15px;
+  }
+}

@@ -1,0 +1,36 @@
+<div class="admin-dashboard">
+  <!-- <header class="dashboard-header">
+    <div class="header-content">
+      <h1>🛍️ Panel de Administración</h1>
+      <div class="user-info" *ngIf="currentUser$ | async as user">
+        <span>Bienvenido, {{ user.email }}</span>
+        <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header> -->
+
+  <nav class="dashboard-nav">
+    <div class="nav-content">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/admin/categories" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📂</span>
+        <span>Categorías</span>
+      </a>
+      <a routerLink="/admin/products" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📦</span>
+        <span>Productos</span>
+      </a>
+      <a routerLink="/" class="nav-item">
+        <span class="nav-icon">🌐</span>
+        <span>Ver Catálogo Público</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="dashboard-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,84 @@
+<div class="product-detail-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="product-detail-modal" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="onClose()">
+      <span>&times;</span>
+    </button>
+
+    <div class="product-detail-content">
+      <!-- Product Images Section -->
+      <div class="product-images">
+        <div class="main-image">
+          <img [src]="currentImage" [alt]="product.name" class="main-product-image">
+          <div class="stock-badge" *ngIf="isLowStock && !isOutOfStock" class="low-stock">
+            ⚠️ Stock Limitado
+          </div>
+          <div class="stock-badge" *ngIf="isOutOfStock" class="out-of-stock">
+            ❌ Sin Stock
+          </div>
+        </div>
+        
+        <div class="image-thumbnails">
+          <button 
+            *ngFor="let image of product.imageUrl; let i = index"
+            class="thumbnail-btn"
+            [class.active]="selectedImageIndex === i"
+            (click)="selectImage(i)">
+            <img [src]="image" [alt]="product.name + ' imagen ' + (i + 1)" class="thumbnail-image">
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Information Section -->
+      <div class="product-info">
+        <div class="product-header">
+          <div class="category-tag">{{ categoryName }}</div>
+          <h2 class="product-title">{{ product.name }}</h2>
+        </div>
+
+        <div class="product-description">
+          <p>{{ product.description }}</p>
+        </div>
+
+        <div class="product-pricing">
+          <span class="price">${{ product.price | number:'1.2-2' }}</span>
+          <div class="stock-info">
+            <span class="stock-count" [class.low-stock]="isLowStock" [class.out-of-stock]="isOutOfStock">
+              {{ product.stock }} {{ product.stock === 1 ? 'unidad disponible' : 'unidades disponibles' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="product-metadata">
+          <div class="metadata-item">
+            <span class="label">Código:</span>
+            <span class="value">{{ product.id }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="label">Categoría:</span>
+            <span class="value">{{ categoryName }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="label">Disponibilidad:</span>
+            <span class="value" [class.available]="!isOutOfStock" [class.unavailable]="isOutOfStock">
+              {{ isOutOfStock ? 'Sin stock' : 'Disponible' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button 
+            class="add-to-cart-btn"
+            [disabled]="isOutOfStock"
+            (click)="onAddToCart()">
+            <span *ngIf="!isOutOfStock">🛒 Agregar al Carrito</span>
+            <span *ngIf="isOutOfStock">❌ Sin Stock</span>
+          </button>
+          
+          <button class="continue-shopping-btn" (click)="onClose()">
+            ← Seguir Comprando
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

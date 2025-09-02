@@ -1,0 +1,84 @@
+<div class="product-catalog">
+  <header class="catalog-header">
+    <h1>🛍️ Catálogo de Productos</h1>
+    <p>Descubre nuestros productos destacados</p>
+  </header>
+
+  <div class="catalog-filters">
+    <div class="filter-section">
+      <h3>Filtrar por categoría:</h3>
+      <div class="category-filters">
+        <button 
+          class="filter-btn"
+          [class.active]="selectedCategory === ''"
+          (click)="clearFilter()">
+          Todas
+        </button>
+        <button 
+          *ngFor="let category of categories$ | async"
+          class="filter-btn"
+          [class.active]="selectedCategory === category.id"
+          (click)="filterByCategory(category.id)">
+          {{ category.name }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading$ | async">
+    <div class="spinner"></div>
+    <p>Cargando productos...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error$ | async as error">
+    <div class="error-content">
+      <span class="error-icon">⚠️</span>
+      <h3>Error de Conexión</h3>
+      <p>{{ error }}</p>
+      <button class="retry-btn" (click)="loadData()">Reintentar</button>
+    </div>
+  </div>
+
+  <div class="products-grid" *ngIf="!(isLoading$ | async) && !(error$ | async)">
+    <div class="product-card" *ngFor="let product of (productsWithCategories$ | async)">
+      <div class="product-image">
+        <img [src]="product.images[0] || '/assets/placeholder.jpg'" [alt]="product.name">
+        <div class="product-badge" *ngIf="product.stock <= 5">
+          Stock Limitado
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category-tag">{{ product.categoryName }}</div>
+        <h3>{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-details">
+          <span class="product-price">${{ product.price }}</span>
+          <span class="product-stock">{{ product.stock }} disponibles</span>
+        </div>
+        <button class="add-to-cart-btn" [disabled]="product.stock === 0" (click)="showProductDetail(product)">
+          {{ product.stock === 0 ? 'Sin Stock' : 'Ver Detalles' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="(productsWithCategories$ | async)?.length === 0">
+    <div class="empty-content">
+      <span class="empty-icon">📦</span>
+      <h3>No hay productos disponibles</h3>
+      <p>{{ selectedCategory ? 'No hay productos en esta categoría' : 'El catálogo está vacío' }}</p>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <app-product-detail
+    *ngIf="selectedProduct"
+    [product]="selectedProduct"
+    [categoryName]="selectedProduct?.categoryName"
+    [isVisible]="isProductDetailVisible"
+    (close)="closeProductDetail()"
+    (addToCart)="onAddToCart($event)">
+  </app-product-detail>
+</div>

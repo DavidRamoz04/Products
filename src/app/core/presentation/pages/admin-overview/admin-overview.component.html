@@ -1,0 +1,53 @@
+<div class="admin-overview" *ngIf="stats$ | async as stats">
+  <div class="welcome-section">
+    <h1>📊 Panel de Control</h1>
+    <p>Resumen del estado de tu catálogo</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card products">
+      <div class="stat-icon">📦</div>
+      <div class="stat-info">
+        <h3>{{ stats.totalProducts }}</h3>
+        <p>Total Productos</p>
+        <small>{{ stats.activeProducts }} activos</small>
+      </div>
+    </div>
+
+    <div class="stat-card categories">
+      <div class="stat-icon">📂</div>
+      <div class="stat-info">
+        <h3>{{ stats.totalCategories }}</h3>
+        <p>Categorías</p>
+        <small>Organizadas</small>
+      </div>
+    </div>
+
+    <div class="stat-card stock" [class.warning]="stats.lowStockProducts > 0">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-info">
+        <h3>{{ stats.lowStockProducts }}</h3>
+        <p>Stock Bajo</p>
+        <small>≤ 5 unidades</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Acciones Rápidas</h2>
+    <div class="actions-grid">
+      <a routerLink="products" class="action-card">
+        <span class="action-icon">➕</span>
+        <span class="action-text">Agregar Producto</span>
+      </a>
+      <a routerLink="categories" routerLinkActive="active" class="action-card">
+        <span class="action-icon">📁</span>
+        <span class="action-text">Gestionar Categorías</span>
+      </a>
+      <a routerLink="/" class="action-card">
+        <span class="action-icon">👁️</span>
+        <span class="action-text">Ver Catálogo Público</span>
+      </a>
+    </div>
+  </div>
+</div>
